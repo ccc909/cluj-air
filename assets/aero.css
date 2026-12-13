@@ -132,35 +132,34 @@ h2 { font-size: 18px; font-weight: 600; margin: 2px 0 2px; color: var(--ink); }
 .toolbar { display: flex; align-items: center; gap: 12px; margin: 26px 2px 12px; flex-wrap: wrap; }
 .toolbar h2 { margin: 0; font-size: 21px; }
 .toolbar .spacer { flex: 1; }
-/* Aero "gel" pills. Dash 4 gives options its own purple hover / focus colour, so every state is set here
-   with a higher-specificity selector (.pills.dash-radioitems ...), otherwise the label turns purple after a click. */
-.pills { position: relative; display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(226, 243, 255, 0.6) 100%);
-  border: 1px solid rgba(120, 180, 225, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(100, 170, 220, 0.18), 0 2px 10px rgba(30, 110, 180, 0.14); }
+/* Station pills in the same soft glass as the cards: a pale sky bubble for the chosen station, no hard gloss.
+   Dash 4 gives options its own purple hover / focus colour, so every state is set here with a higher-specificity
+   selector (.pills.dash-radioitems ...), otherwise the label turns purple after a click. */
+.pills { position: relative; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(236, 247, 255, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 3px rgba(60, 130, 190, 0.12), 0 2px 8px rgba(18, 88, 150, 0.08); }
 .pills input { position: absolute; opacity: 0; pointer-events: none; }
 .pills.dash-radioitems label.dash-options-list-option {
   position: relative; overflow: hidden; margin: 0 !important; padding: 6px 18px; border-radius: 999px;
-  background: transparent; color: var(--ink); font-size: 13px; font-weight: 500; letter-spacing: .01em;
-  transition: background .15s ease, box-shadow .15s ease; }
+  background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; letter-spacing: .01em;
+  border: 1px solid transparent; transition: background .2s ease, box-shadow .2s ease, color .2s ease; }
 .pills .dash-options-list-option-text { position: relative; z-index: 1; }
 .pills.dash-radioitems label.dash-options-list-option:hover,
 .pills.dash-radioitems label.dash-options-list-option:focus-within {
-  color: var(--ink); background: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 0 10px rgba(110, 195, 255, 0.55); }
+  color: var(--ink); background: rgba(255, 255, 255, 0.6); }
 .pills.dash-radioitems label.dash-options-list-option.selected,
 .pills.dash-radioitems label.dash-options-list-option:has(input:checked) {
-  color: #fff; font-weight: 600; text-shadow: 0 1px 1px rgba(0, 50, 110, 0.55);
-  background: linear-gradient(180deg, #8ad8ff 0%, #34a8ee 49%, #0c82d4 51%, #27a6f0 100%);
-  box-shadow: inset 0 0 0 1px rgba(0, 72, 140, 0.45), inset 0 -4px 7px rgba(150, 235, 255, 0.75),
-              0 2px 6px rgba(0, 95, 170, 0.4), 0 0 12px rgba(80, 190, 255, 0.45); }
+  color: #14598f; font-weight: 600;
+  background: linear-gradient(180deg, #ffffff 0%, #e6f5ff 55%, #cfeafd 100%);
+  border-color: rgba(140, 200, 240, 0.75);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 5px rgba(150, 215, 255, 0.35), 0 2px 7px rgba(30, 120, 200, 0.16); }
 .pills.dash-radioitems label.dash-options-list-option.selected::before,
 .pills.dash-radioitems label.dash-options-list-option:has(input:checked)::before {
-  content: ""; position: absolute; left: 7%; right: 7%; top: 1px; height: 50%; pointer-events: none;
-  border-radius: 999px 999px 50% 50% / 999px 999px 70% 70%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.18)); }
+  content: ""; position: absolute; left: 10%; right: 10%; top: 1px; height: 45%; pointer-events: none;
+  border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); }
 .pills.dash-radioitems label.dash-options-list-option.selected:hover,
-.pills.dash-radioitems label.dash-options-list-option.selected:focus-within { color: #fff; filter: brightness(1.06); }
+.pills.dash-radioitems label.dash-options-list-option.selected:focus-within { color: #14598f; }
 .pills.dash-radioitems label.dash-options-list-option:has(input:focus-visible) { outline: 2px solid rgba(20, 130, 215, 0.6); outline-offset: 2px; }
 
 /* ---------- how it works */
