@@ -11,10 +11,8 @@ the first visit can take about a minute).
 
 ## Team
 
-| Name | GitHub |
-|---|---|
-| Mihai Moldovan | [ccc909](https://github.com/ccc909) |
-| Marc Grec | *(GitHub username to add)* |
+- Mihai Moldovan
+- Marc Grec
 
 ## The problem
 
