@@ -1,0 +1,5 @@
+issued_utc,issue_date,target_date,pollutant,station,model,forecast,cams_forecast,persistence,last_obs_date,n_train_days,observed
+2026-12-12 16:53,2026-12-12,2026-12-13,PM2.5,RO0074A,gbm_mos,10.8,14.2,,2026-11-22,1411,
+2026-12-12 16:53,2026-12-12,2026-12-13,PM2.5,RO0075A,gbm_mos,15.3,14.2,,2026-11-22,1332,
+2026-12-13 10:21,2026-12-13,2026-12-14,PM2.5,RO0074A,gbm_mos,28.5,16.6,,2026-11-22,1411,
+2026-12-13 10:21,2026-12-13,2026-12-14,PM2.5,RO0075A,gbm_mos,34.8,16.6,,2026-11-22,1332,

@@ -1,0 +1,7 @@
+# Only for the backtest's Chronos-2 comparison (python -m aq.backtest). The daily job and the dashboard do not
+# need these. About 1.2 GB: 765 MB of packages, plus the 478 MB model, which downloads on first use.
+-r requirements.txt
+torch==2.15.0
+chronos-forecasting==3.0.0
+transformers==5.27.1
+accelerate==1.16.0

@@ -1,0 +1,26 @@
+
+=== RO0074A  train days=1093 test days=318 test mean=11.7  CAMS-obs corr by shift {-2: np.float64(0.575), -1: np.float64(0.683), 0: np.float64(0.796), 1: np.float64(0.696), 2: np.float64(0.57)}
+  persistence (y_D)          {'n': 315, 'MAE': 3.22, 'RMSE': 5.12, 'exceed_days': 19, 'hits': 14, 'false_alarms': 5}
+  climatology (month)        {'n': 318, 'MAE': 6.07, 'RMSE': 9.34, 'exceed_days': 19, 'hits': 16, 'false_alarms': 43}
+  CAMS target day*           {'n': 318, 'MAE': 3.53, 'RMSE': 6.42, 'exceed_days': 19, 'hits': 14, 'false_alarms': 7}
+  GBM lags+weather           {'n': 318, 'MAE': 3.23, 'RMSE': 5.06, 'exceed_days': 19, 'hits': 18, 'false_alarms': 13}
+  GBM lags+weather+CAMS*     {'n': 318, 'MAE': 2.99, 'RMSE': 5.23, 'exceed_days': 19, 'hits': 14, 'false_alarms': 7}
+  [control] oracle+noise     {'n': 318, 'MAE': 0.01, 'RMSE': 0.01, 'exceed_days': 19, 'hits': 19, 'false_alarms': 0}
+  -- winter months only (n=81):
+  persistence (y_D)          {'n': 81, 'MAE': 6.36, 'RMSE': 8.96, 'exceed_days': 19, 'hits': 14, 'false_alarms': 5}
+  CAMS target day*           {'n': 81, 'MAE': 7.59, 'RMSE': 11.74, 'exceed_days': 19, 'hits': 14, 'false_alarms': 7}
+  GBM lags+weather           {'n': 81, 'MAE': 6.48, 'RMSE': 8.7, 'exceed_days': 19, 'hits': 18, 'false_alarms': 10}
+  GBM lags+weather+CAMS*     {'n': 81, 'MAE': 6.42, 'RMSE': 9.38, 'exceed_days': 19, 'hits': 14, 'false_alarms': 5}
+
+=== RO0075A  train days=1013 test days=319 test mean=14.4  CAMS-obs corr by shift {-2: np.float64(0.573), -1: np.float64(0.684), 0: np.float64(0.806), 1: np.float64(0.714), 2: np.float64(0.592)}
+  persistence (y_D)          {'n': 316, 'MAE': 3.93, 'RMSE': 6.68, 'exceed_days': 35, 'hits': 22, 'false_alarms': 13}
+  climatology (month)        {'n': 319, 'MAE': 5.68, 'RMSE': 10.47, 'exceed_days': 35, 'hits': 25, 'false_alarms': 34}
+  CAMS target day*           {'n': 319, 'MAE': 3.96, 'RMSE': 8.42, 'exceed_days': 35, 'hits': 18, 'false_alarms': 3}
+  GBM lags+weather           {'n': 319, 'MAE': 3.31, 'RMSE': 5.92, 'exceed_days': 35, 'hits': 31, 'false_alarms': 10}
+  GBM lags+weather+CAMS*     {'n': 319, 'MAE': 3.08, 'RMSE': 6.9, 'exceed_days': 35, 'hits': 28, 'false_alarms': 4}
+  [control] oracle+noise     {'n': 319, 'MAE': 0.01, 'RMSE': 0.01, 'exceed_days': 35, 'hits': 35, 'false_alarms': 0}
+  -- winter months only (n=81):
+  persistence (y_D)          {'n': 81, 'MAE': 8.72, 'RMSE': 12.07, 'exceed_days': 29, 'hits': 18, 'false_alarms': 10}
+  CAMS target day*           {'n': 81, 'MAE': 8.49, 'RMSE': 15.72, 'exceed_days': 29, 'hits': 18, 'false_alarms': 3}
+  GBM lags+weather           {'n': 81, 'MAE': 6.96, 'RMSE': 10.69, 'exceed_days': 29, 'hits': 26, 'false_alarms': 9}
+  GBM lags+weather+CAMS*     {'n': 81, 'MAE': 7.47, 'RMSE': 13.12, 'exceed_days': 29, 'hits': 23, 'false_alarms': 4}

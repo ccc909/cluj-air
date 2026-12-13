@@ -1,0 +1,13 @@
+# Render blueprint for the dashboard: New -> Blueprint -> pick this repository.
+# Render redeploys on every push, so the daily job's commit also refreshes the dashboard.
+services:
+  - type: web
+    name: cluj-air
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:server --workers 1 --threads 4 --timeout 60
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
