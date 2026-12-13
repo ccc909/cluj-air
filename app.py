@@ -441,6 +441,51 @@ def log_table(hist: dict):
                     for r in rows])]))
 
 
+def recent_check(bt: dict, n: int = 30):
+    """The last n measured days from the backtest: what the model would have said each morning, next to CAMS and
+    the measurement. These are backtest forecasts (made afterwards with only what was known the day before), not
+    published ones, so they are shown apart from the live log."""
+    if not bt:
+        return []
+    rows, lines = [], []
+    for st, s in bt["series"].items():
+        days = [i for i, v in enumerate(s["observed"]) if v is not None
+                and s["gbm_mos"][i] is not None and s["cams"][i] is not None][-n:]
+        if not days:
+            continue
+        obs = [s["observed"][i] for i in days]
+        ours = [s["gbm_mos"][i] for i in days]
+        cams = [s["cams"][i] for i in days]
+        mae = lambda f: sum(abs(a - b) for a, b in zip(f, obs)) / len(obs)
+        bad = [k for k, v in enumerate(obs) if v > LIMIT]
+        caught = lambda f: sum(f[k] > LIMIT for k in bad)
+        false = lambda f: sum(f[k] > LIMIT and obs[k] <= LIMIT for k in range(len(obs)))
+        lines.append(f"{st}: average error ours {mae(ours):.1f}, CAMS {mae(cams):.1f} µg/m³. "
+                     f"Bad days caught: ours {caught(ours)} of {len(bad)}, CAMS {caught(cams)} of {len(bad)}; "
+                     f"false alarms: ours {false(ours)}, CAMS {false(cams)}.")
+        for i, o, f, c in zip(days, obs, ours, cams):
+            closer = "Tie" if abs(f - o) == abs(c - o) else ("Ours" if abs(f - o) < abs(c - o) else "CAMS")
+            rows.append((s["dates"][i], st, f, c, o, closer))
+    if not rows:
+        return []
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    first, last = min(r[0] for r in rows), max(r[0] for r in rows)
+    table = html.Div(className="scroll", children=html.Table(className="log", children=[
+        html.Thead(html.Tr([html.Th("Day", className="l"), html.Th("Station", className="l"), html.Th("Our forecast"),
+                            html.Th("CAMS"), html.Th("Measured"), html.Th("Closer", className="l")])),
+        html.Tbody([html.Tr([html.Td(d, className="l"), html.Td(st, className="l"), html.Td(f"{f:.1f}"),
+                             html.Td(f"{c:.1f}"), html.Td(f"{o:.1f}"), html.Td(closer, className="l")])
+                    for d, st, f, c, o, closer in rows])]))
+    return [
+        html.H3(f"Until then: the last {n} measured days, from the backtest", className="sub"),
+        html.P(f"What the model would have forecast each morning from {pd.Timestamp(first):%d %b} to {pd.Timestamp(last):%d %b %Y}, using only "
+               "what was known the day before (including the weather forecast). Made afterwards, not published at the "
+               f"time. A bad day is a daily mean over {LIMIT:g} µg/m³.", className="note"),
+        html.Ul([html.Li(t) for t in lines], className="note check-lines"),
+        table,
+    ]
+
+
 def serve_layout():
     latest, hist, bt = load("latest.json"), load("history.json"), load("backtest_PM25.json")
     stations = list(bt["series"]) if bt else C.STATIONS["PM2.5"]
@@ -492,8 +537,9 @@ def serve_layout():
             ]),
             html.H2("How it works", style={"margin": "26px 2px 12px", "fontSize": "21px"}),
             how_it_works(),
-            card(title("Forecast log", f"Every published forecast. {n_scored} scored so far: the EEA publishes measurements weeks late."),
-                 log_table(hist)),
+            card(title("Forecast log", f"Every published forecast. {n_scored} scored so far: the EEA publishes measurements "
+                       "about three weeks late, so the first scores arrive in early January."),
+                 log_table(hist), *recent_check(bt)),
             html.Footer([
                 html.Div("Measurements: European Environment Agency (2026 data unverified) · Air-quality model: Copernicus "
                          "Atmosphere Monitoring Service, via Open-Meteo · Weather: Open-Meteo (CC BY 4.0) · Low-cost sensors: "

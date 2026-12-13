@@ -165,7 +165,9 @@ only the small JSON files in `data/published/`, so it starts fast and needs no d
 - **How good is it?** (per station): the 2026 backtest against measurements, model comparison over two test
   years (with the three-week-old-measurements result under it), permutation feature importance, a four-year
   calendar of daily PM2.5, and PM2.5 against mixing-layer height.
-- **How it works** and the **forecast log**.
+- **How it works** and the **forecast log**. The EEA publishes about three weeks late, so live forecasts
+  get their measurement only from early January. Below the live log, the last 30 measured days from the
+  backtest show what the check will look like, labelled as backtest, not published forecasts.
 
 ## Known limitations
 
