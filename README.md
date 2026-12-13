@@ -4,8 +4,8 @@ Every morning this repository forecasts tomorrow's daily mean PM2.5 (fine partic
 official monitoring stations in Cluj-Napoca that measure it. It publishes the forecast on a dashboard, and
 scores each forecast against the measured value once that value is published.
 
-- **Dashboard:** a Plotly Dash app ([app.py](app.py)), hosted on Render: `https://<service-name>.onrender.com`
-  (live once deployed, see *Automation*)
+- **Dashboard:** https://cluj-air.onrender.com, a Plotly Dash app ([app.py](app.py)) on Render's free plan. It
+  sleeps after 15 minutes without visitors, so the first visit can take about a minute.
 
 ## Team
 
