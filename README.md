@@ -11,8 +11,12 @@ the first visit can take about a minute).
 
 ## Team
 
-- Mihai Moldovan
-- Marc Grec
+| Member | Main contributions |
+|---|---|
+| Mihai Moldovan | Data ingestion and feature engineering (`aq/data.py`, `aq/features.py`, `feasibility/`), baselines and gradient-boosting models (`aq/models.py`), daily forecast/scoring automation (`aq/forecast.py`, `aq/score.py`, `.github/workflows/daily-forecast.yml`), and Render deployment |
+| Marc Grec | Chronos-2 integration (`aq/deep.py`), chronological backtesting, block-bootstrap evaluation and three-week lag analysis (`aq/backtest.py`, `aq/lag_check.py`, `reports/`), automated leakage and dashboard tests (`tests/`), and the Plotly Dash dashboard (`app.py`, `assets/`) |
+
+Problem formulation, metric selection, and documentation (`README.md`, `DECISIONS.md`) were done jointly.
 
 ## The problem
 
