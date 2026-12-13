@@ -337,7 +337,7 @@ def header(latest: dict, last_obs: str):
 
 
 def meter(v: float, labels: bool = True, cls: str = "", who: str = "ours", bar: bool = False):
-    """A 0 to 40+ µg/m³ scale with the WHO and EU marks. Default: coloured zones with a dot at the value.
+    """A 0 to 40+ µg/m³ scale with the WHO and EU marks. Default: coloured zones with a line at the value.
     bar=True: a plain filled bar whose length is the value (used in the small day cards)."""
     pos = lambda x: f"{min(max(x, 0), 40) / 40 * 100:.1f}%"
     value = (html.Div(className=f"fill {who}", style={"width": pos(v)}, title=f"{v:.1f} µg/m³") if bar
