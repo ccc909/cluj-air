@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-18 10:58",
- "n_forecasts": 12,
+ "generated_utc": "2026-12-19 10:30",
+ "n_forecasts": 14,
  "n_scored": 0,
  "summary": {},
  "rows": [
@@ -167,6 +167,34 @@
    "model": "gbm_mos",
    "forecast": 56.1,
    "cams_forecast": 32.5,
+   "persistence": null,
+   "last_obs_date": "2026-11-22",
+   "n_train_days": 1332,
+   "observed": null
+  },
+  {
+   "issued_utc": "2026-12-19 10:30",
+   "issue_date": "2026-12-19",
+   "target_date": "2026-12-20",
+   "pollutant": "PM2.5",
+   "station": "RO0074A",
+   "model": "gbm_mos",
+   "forecast": 42.0,
+   "cams_forecast": 17.6,
+   "persistence": null,
+   "last_obs_date": "2026-11-22",
+   "n_train_days": 1411,
+   "observed": null
+  },
+  {
+   "issued_utc": "2026-12-19 10:30",
+   "issue_date": "2026-12-19",
+   "target_date": "2026-12-20",
+   "pollutant": "PM2.5",
+   "station": "RO0075A",
+   "model": "gbm_mos",
+   "forecast": 37.1,
+   "cams_forecast": 17.6,
    "persistence": null,
    "last_obs_date": "2026-11-22",
    "n_train_days": 1332,
